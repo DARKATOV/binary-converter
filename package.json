@@ -1,0 +1,15 @@
+{
+  "name": "binary-converter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Number base converter with exact repeating fractions, step-by-step division, two's complement and IEEE 754, in vanilla JavaScript",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test \"tests/unit/*.test.js\""
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}
