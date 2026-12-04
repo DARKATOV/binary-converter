@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor binario · decimal, binario, octal y hexadecimal</title>
+  <meta name="description" content="Convierte números entre decimal, binario, octal, hexadecimal y cualquier base de 2 a 36, con decimales periódicos, paso a paso, complemento a dos e IEEE 754.">
+  <meta name="theme-color" content="#f3f4fa">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Conversor binario</h1>
+    <p>De decimal a binario y entre cualquier base, con el paso a paso.</p>
+  </header>
+
+  <main>
+    <form id="form" class="entry" novalidate>
+      <label class="num">
+        <span>Número</span>
+        <input id="num" name="num" autocomplete="off" spellcheck="false" inputmode="text" value="2026" aria-describedby="num-error">
+      </label>
+      <label class="base">
+        <span>escrito en</span>
+        <select id="base" name="base">
+          <option value="10" selected>decimal</option>
+          <option value="2">binario</option>
+          <option value="8">octal</option>
+          <option value="16">hexadecimal</option>
+          <option value="other">otra base…</option>
+        </select>
+      </label>
+      <label class="custom" id="custom-wrap" hidden>
+        <span>base</span>
+        <input id="custom" type="number" min="2" max="36" value="3" inputmode="numeric">
+      </label>
+      <p class="error" id="num-error" role="alert" hidden></p>
+    </form>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Bits</h2>
+        <div class="widths" role="radiogroup" aria-label="Ancho en bits">
+          <label><input type="radio" name="w" value="auto" checked><span>Justo</span></label>
+          <label><input type="radio" name="w" value="8"><span>8</span></label>
+          <label><input type="radio" name="w" value="16"><span>16</span></label>
+          <label><input type="radio" name="w" value="32"><span>32</span></label>
+          <label><input type="radio" name="w" value="64"><span>64</span></label>
+        </div>
+      </div>
+      <p class="hint" id="board-hint">Pulsa un bit para cambiarlo de 0 a 1.</p>
+      <div id="bits" class="bits"></div>
+    </section>
+
+    <section class="results" aria-labelledby="res-title">
+      <h2 id="res-title" class="visually-hidden">Resultado en cada base</h2>
+      <dl id="results"></dl>
+      <label class="other-base">Ver también en base <input id="extra" type="number" min="2" max="36" value="36" inputmode="numeric"></label>
+    </section>
+
+    <div class="cols">
+      <section aria-labelledby="steps-title">
+        <h2 id="steps-title">Paso a paso a binario</h2>
+        <div id="steps"></div>
+      </section>
+      <section aria-labelledby="twos-title">
+        <h2 id="twos-title">Complemento a dos</h2>
+        <p class="hint">Así se guardan los enteros con signo en la memoria.</p>
+        <div id="twos"></div>
+      </section>
+    </div>
+
+    <section aria-labelledby="ieee-title">
+      <h2 id="ieee-title">Como número decimal en coma flotante (IEEE 754)</h2>
+      <p class="hint">Así lo guardan JavaScript, Python, C o Java en un <code>float</code> o un <code>double</code>: signo, exponente y mantisa.</p>
+      <div id="ieee"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Conversión exacta con enteros de cualquier tamaño: los decimales periódicos se marcan entre paréntesis, como en 0,1 = 0,0(0011)₂.</p>
+    <p><a href="https://github.com/DARKATOV/binary-converter">Código en GitHub</a> · Hecho por <a href="https://atoperez.dev">Ato Pérez</a></p>
+  </footer>
+</body>
+</html>
